@@ -111,3 +111,51 @@ textarea {
 .errorlist {
     color: #fca5a5;
 }
+.analysis-panel,
+.finding-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 24px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.source-message {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.finding-type {
+    display: inline-block;
+    color: #2dd4bf;
+    border: 1px solid #2dd4bf;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.finding-card blockquote {
+    margin: 15px 0;
+    padding: 12px 16px;
+    border-left: 3px solid #2dd4bf;
+    background: #0f172a;
+    line-height: 1.6;
+}
+
+.finding-card h3 {
+    font-size: 20px;
+}
+
+.analysis-panel input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin-right: 8px;
+}
+
+.analysis-panel label {
+    display: block;
+    margin-top: 16px;
+}

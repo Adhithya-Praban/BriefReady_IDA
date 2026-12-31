@@ -27,6 +27,12 @@
                 <p>
                     {{ project.original_request|truncatewords:25 }}
                 </p>
+                <a class="button"
+                href="{% url 'requirements:analysis' project.pk %}">
+
+                    Analyse Requirements
+
+                </a>
 
             </article>
 

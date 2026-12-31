@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from django.contrib.auth import views as auth_views
 
 from core.views import home, register
@@ -35,5 +35,7 @@ urlpatterns = [
     path("dashboard/", dashboard, name="dashboard"),
 
     path("projects/create/", create_project, name="create_project"),
+
+    path("projects/", include("requirements.urls")),
 
 ]

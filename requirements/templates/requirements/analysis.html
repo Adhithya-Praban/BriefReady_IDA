@@ -1,0 +1,200 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<h1>{{ project.name }}</h1>
+
+<p>Requirement analysis</p>
+
+<a href="{% url 'dashboard' %}">
+    Back to dashboard
+</a>
+
+<section class="analysis-panel">
+
+    <h2>Original client request</h2>
+
+    <div class="source-message">
+        {{ project.original_request|linebreaksbr }}
+    </div>
+
+    {% if error %}
+        <p class="errorlist">{{ error }}</p>
+    {% endif %}
+
+    <form method="post"
+          action="{% url 'requirements:analysis' project.pk %}">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="source_hash"
+               value="{{ source_hash }}">
+
+        <label>
+            <input type="checkbox"
+                   name="consent"
+                   value="yes">
+
+            I have reviewed this request and consent
+            to sending it to Google Gemini.
+        </label>
+
+        <button name="action"
+                value="analyse"
+                type="submit">
+
+            Analyse with AI
+
+        </button>
+
+        <button name="action"
+                value="manual"
+                type="submit">
+
+            Start manual analysis
+
+        </button>
+
+    </form>
+
+</section>
+
+{% if runs %}
+
+    <section class="analysis-panel">
+
+        <h2>Analysis history</h2>
+
+        {% for previous in runs %}
+
+            <p>
+                <a href="{% url 'requirements:history' project.pk previous.pk %}">
+                    Analysis {{ previous.pk }}
+                    — {{ previous.mode }}
+                    — {{ previous.created_at }}
+                </a>
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+{% endif %}
+
+{% if run %}
+
+    <section class="analysis-panel">
+
+        <h2>Source used in this analysis</h2>
+
+        <div class="source-message">
+            {{ run.source_text|linebreaksbr }}
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Review findings</h2>
+
+        {% for finding in run.findings.all %}
+
+            <article class="finding-card">
+
+                <span class="finding-type">
+                    {{ finding.get_kind_display }}
+                </span>
+
+                <h3>{{ finding.text }}</h3>
+
+                {% if finding.quote %}
+
+                    <blockquote>
+                        {{ finding.quote }}
+                    </blockquote>
+
+                {% else %}
+
+                    <p>No supporting statement supplied.</p>
+
+                {% endif %}
+
+                {% if finding.question %}
+
+                    <p>
+                        <strong>Clarification question:</strong>
+                        {{ finding.question }}
+                    </p>
+
+                {% endif %}
+
+                <p>
+                    Source: {{ finding.origin }}
+                </p>
+
+                <p>
+                    Review status:
+                    {{ finding.get_review_state_display }}
+                </p>
+
+                <form method="post"
+                      action="{% url 'requirements:review' project.pk finding.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            name="decision"
+                            value="accepted">
+                        Accept finding
+                    </button>
+
+                    <button type="submit"
+                            name="decision"
+                            value="rejected">
+                        Reject
+                    </button>
+
+                    <button type="submit"
+                            name="decision"
+                            value="deferred">
+                        Defer
+                    </button>
+
+                </form>
+
+            </article>
+
+        {% empty %}
+
+            <p>No findings yet. Add one manually below.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="analysis-panel">
+
+        <h2>Add a finding manually</h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ manual_form.as_p }}
+
+            <button type="submit"
+                    name="action"
+                    value="add">
+
+                Add finding
+
+            </button>
+
+        </form>
+
+    </section>
+
+{% endif %}
+
+{% endblock %}
