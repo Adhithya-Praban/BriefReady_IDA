@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+    <h1>My Projects</h1>
+
+    <p>Welcome, {{ user.username }}.</p>
+
+    <a class="button" href="{% url 'create_project' %}">
+        + Create Project
+    </a>
+
+    <section class="project-grid">
+
+        {% for project in projects %}
+
+            <article class="project-card">
+
+                <h2>{{ project.name }}</h2>
+
+                <p>Client: {{ project.client_name }}</p>
+
+                <p>Status: {{ project.status }}</p>
+
+                <p>Currency: {{ project.currency }}</p>
+
+                <p>
+                    {{ project.original_request|truncatewords:25 }}
+                </p>
+
+            </article>
+
+        {% empty %}
+
+            <p>You haven't created any projects yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}
